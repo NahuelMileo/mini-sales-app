@@ -1,0 +1,27 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      # Nombre del servicio Docker → resuelto por la red interna de Compose
+      BACKEND_URL: http://backend:3001
+
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    volumes:
+      # El volumen persiste la DB SQLite entre reinicios del contenedor
+      - ./backend/db:/app/data
+    environment:
+      # Debe coincidir con el mount point del volumen (/app/data)
+      DATABASE_PATH: /app/data/database.sqlite
