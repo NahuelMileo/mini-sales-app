@@ -25,7 +25,7 @@ function StarButton({ filled, onClick, label }) {
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="text-3xl transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+      className="text-3xl text-yellow-400 transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
     >
       {filled ? "★" : "☆"}
     </button>
